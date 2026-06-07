@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+    <title>Salesforce Chat Test Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background: #0070d2;
+            color: white;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        header span {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0070d2, #1589ee);
+            color: white;
+            padding: 60px 32px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #0070d2;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            border-left: 4px solid #0070d2;
+        }
+
+        .info-box h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #0070d2;
+        }
+
+        .info-box ol {
+            padding-left: 20px;
+            font-size: 14px;
+            color: #555;
+            line-height: 2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: #999;
+            border-top: 1px solid #e0e0e0;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span>☁️</span>
+        <div>
+            <h1>Acme Support Center</h1>
+            <span>Powered by Salesforce Service Cloud</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h2>How can we help you today?</h2>
+        <p>Our support team is online and ready to assist you. Click the chat button in the bottom right corner to get started!</p>
+    </div>
+
+    <div class="container">
+
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon">📦</div>
+                <h3>Track Your Order</h3>
+                <p>Get real-time updates on your order status and estimated delivery time.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔧</div>
+                <h3>Technical Support</h3>
+                <p>Having trouble? Our technical team is here to help you resolve any issues quickly.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💳</div>
+                <h3>Billing & Payments</h3>
+                <p>Questions about your invoice or payment? We'll sort it out for you.</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>🧪 Testing Instructions</h3>
+            <ol>
+                <li>Click the <strong>chat button</strong> in the bottom right corner</li>
+                <li>Send a message as a customer</li>
+                <li>Switch to <strong>Salesforce Service Console</strong></li>
+                <li>Accept the incoming chat in <strong>Omni-Channel</strong></li>
+                <li>Reply as the agent and chat back and forth</li>
+                <li>End the conversation when done</li>
+            </ol>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 Acme Corp. All rights reserved. | Salesforce Embedded Messaging Test Page
+    </footer>
+
+    <!-- Salesforce Embedded Messaging Chat Widget -->
+    <script type='text/javascript'>
+        function initEmbeddedMessaging() {
+            try {
+                embeddedservice_bootstrap.settings.language = 'en_US';
+                embeddedservice_bootstrap.init(
+                    '00Dg500000BfzsQ',
+                    'Test_Chat',
+                    'https://orgfarm-f3a3946824-dev-ed.develop.my.site.com/ESWTestChat1780827980747',
+                    {
+                        scrt2URL: 'https://orgfarm-f3a3946824-dev-ed.develop.my.salesforce-scrt.com'
+                    }
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        };
+    </script>
+    <script type='text/javascript' src='https://orgfarm-f3a3946824-dev-ed.develop.my.site.com/ESWTestChat1780827980747/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+</body>
+</html>
